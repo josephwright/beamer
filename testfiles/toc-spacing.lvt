@@ -1,0 +1,26 @@
+\input regression-test
+\documentclass{beamer}
+
+\begin{filecontents*}[overwrite]{\jobname.toc}
+\beamer@sectionintoc{1}{Title}{1}{0}{1}
+\beamer@sectionintoc{2}{Title\newline Title}{1}{0}{2}
+\beamer@sectionintoc{3}{Title}{1}{0}{3}
+\end{filecontents*}
+
+\newcommand{\compareentries}[2]{%
+  \setbeamertemplate{section in toc}[#1]%
+  % Compare short/long with long/short.
+  \setbox0=\vbox{\tableofcontents[sections={1-2}]}%
+  \setbox2=\vbox{\tableofcontents[sections={2-3}]}%
+  \xdef#2{\the\dimexpr\ht0+\dp0-\ht2-\dp2\relax}}
+
+\begin{document}
+\begin{frame}
+  \compareentries{default}\defaultdifference
+  \compareentries{circle}\circledifference
+\end{frame}
+\START
+\TYPE{Default TOC height difference: \defaultdifference}
+\TYPE{Circle TOC height difference: \circledifference}
+\END
+\end{document}
