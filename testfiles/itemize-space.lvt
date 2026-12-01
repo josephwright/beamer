@@ -1,0 +1,23 @@
+\input regression-test
+\documentclass{beamer}
+
+\newcommand{\nestedlist}[1]{%
+  \begin{minipage}{0.5\textwidth}
+    \begin{itemize}
+      \item \makebox[\linewidth][l]{Parent item}#1%
+        \begin{itemize}
+          \item Child item
+        \end{itemize}
+    \end{itemize}
+  \end{minipage}}
+
+\begin{document}
+\begin{frame}
+  \setbox0=\hbox{\nestedlist{\space}}
+  \setbox2=\hbox{\nestedlist{}}
+  \xdef\heightdifference{\the\dimexpr\ht0+\dp0-\ht2-\dp2\relax}
+\end{frame}
+\START
+\TYPE{List height difference: \heightdifference}
+\END
+\end{document}
