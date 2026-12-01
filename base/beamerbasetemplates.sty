@@ -69,8 +69,7 @@
 }
 
 \def\defbeamertemplatealias#1#2#3{%
-  \edef\beamer@@temp{\def\expandafter\noexpand\csname beamer@@tmpop@#1@#2\endcsname{\expandafter\noexpand\csname beamer@@tmpop@#1@#3\endcsname}}%
-  \beamer@@temp}
+  \csedef{beamer@@tmpop@#1@#2}{\noexpand\beamer@sbtchoose{#1}[{#3}]}}
 
 
 \def\defbeamertemplateparent#1{\@ifnextchar[{\beamer@sbtoparo{#1}}{\beamer@sbtoparo{#1}[*]}}
@@ -83,10 +82,13 @@
   \expandafter\def\csname beamer@@tmpgrp@#1\endcsname{#3}%
   \edef\beamer@@sbtoarg{\noexpand\newcommand\expandafter\noexpand\csname beamer@@tmpop@#1@#2\endcsname[{#4}]}%
   \expandafter\beamer@@sbtoarg\beamer@sbtotemp{%
-    \def\beamer@sbtlist{#3}%
-    \@for\beamer@templ:=\beamer@sbtlist\do
-    {\expandafter\expandafter\expandafter\setbeamertemplate
-      \expandafter\expandafter\expandafter{\expandafter\beamer@templ\expandafter}\expandafter[\beamer@@sbt@option]#5}}}
+    % A child may select another option through an alias. Keep the parent's
+    % option for the remaining children.
+    \expandafter\beamer@setchildren\expandafter{\beamer@@sbt@option}{#3}{#5}}}
+
+\long\def\beamer@setchildren#1#2#3{%
+  \@for\beamer@templ:=#2\do
+    {\expandafter\setbeamertemplate\expandafter{\beamer@templ}[{#1}]#3}}
 
 
 \def\setbeamertemplate#1{%
