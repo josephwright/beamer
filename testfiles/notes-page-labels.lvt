@@ -1,0 +1,15 @@
+\input regression-test
+\documentclass{beamer}
+\setbeameroption{show notes on second screen}
+
+\begin{document}
+\begin{frame}First\note{A note}\end{frame}
+\begin{frame}Second\pause overlay\end{frame}
+\begin{frame}Third\pause overlay\pause overlay\note<2>{Another note}\end{frame}
+\clearpage
+\START
+\makeatletter
+\TYPE{Page labels: \HyPL@Labels}
+\makeatother
+\END
+\end{document}
