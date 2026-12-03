@@ -109,6 +109,8 @@
       \ifbeamer@twoscreensnotes%
         \pgfpagescurrentpagewillbelogicalpage{2}%
         \advance\c@page by-1\relax%
+        % The slide already supplied the PDF label for this physical page.
+        \let\HyPL@EveryPage\relax
       \fi%
       \clearpage
       \endgroup
