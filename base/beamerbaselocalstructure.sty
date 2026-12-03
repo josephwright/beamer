@@ -249,6 +249,7 @@
 %
 
 \renewcommand{\itemize}[1][]{%
+  \ifhmode\unskip\fi% Discard trailing space before the list color is inserted.
   \ifblank{#1}{}{\def\beamer@defaultospec{#1}}%
   \ifnum \@itemdepth >2\relax\@toodeep\else
     \advance\@itemdepth\@ne
