@@ -139,7 +139,12 @@
           \vfill
         \fi
         {%
+          % Carry the previous line's depth into the box so the first line
+          % of a wrapped title gets the usual baseline spacing.
+          \@tempdima=\prevdepth
+          \nointerlineskip
           \hbox{\vbox{%
+              \prevdepth=\@tempdima
               \def\beamer@breakhere{\\}%
               \beamer@tocact{\ifnum\c@section=#1\beamer@toc@cs\else\beamer@toc@os\fi}{section in toc}}}%
          \par%
